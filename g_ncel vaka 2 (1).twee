@@ -1,0 +1,103 @@
+:: StoryTitle
+güncel vaka 2
+
+
+:: StoryData
+{
+  "ifid": "PARCALI-GONDERI-REVIZE-2025-TR",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Baslangic",
+  "zoom": 1
+}
+
+
+:: Adim2A {"position":"150,25","size":"100,100"}
+Müşteri: ''“Evet, üç barkod var. İkisi teslim edilmiş, üçüncüsü görünmüyor. Adresim doğru.”''
+* [[“Teşekkürler, parçaları tek tek kontrol ediyorum.” -> Adim3A]]
+
+
+:: Adim2B {"position":"275,25","size":"100,100"}
+Müşteri: ''“Nasıl bekleyeyim? İki parça elimde, üçüncüsü ortada yok.”''
+* [[“Haklısınız; tek tek parçaları kontrol edeyim.” -> Adim3A]]
+* [[“Benim yapabileceğim bir şey yok.” -> NegatifSon]]
+
+
+:: Adim2C {"position":"400,25","size":"100,100"}
+Müşteri: ''“Şube zaten ‘merkez bakar’ dedi. Kimin sözüne güveneceğim?”''
+* [[“Ben üstleniyorum; parçaları tek tek kontrol edip size bilgi vereceğim.” -> Adim3A]]
+* [[“Şubeyi tekrar arayın.” -> NegatifSon]]
+
+
+:: Adim3A {"position":"525,25","size":"100,100"}
+Temsilci (sistemde kontrol eder):
+- Parça 1: Teslim
+- Parça 2: Teslim
+- Parça 3: **Dağıtıma çıkmamış, transfer merkezinde bekliyor**
+Temsilci: ''“Eksik olan parçanız hiç çıkış yapmamış. Şimdi kayıtları doğru başlıkla açmam gerekiyor.”''
+* [[“Devam et.” -> Adim4A]]
+
+
+:: Adim4A {"position":"650,25","size":"100,100"}
+<em>Sistem uyarısı:</em> “Sisteme giriş yaptınız. Hangi şikâyet talebini oluşturmak istersiniz?”
+* [[A: Eksik Teslimat  -> Adim5A]]
+* [[B: Fiyat İtirazı  -> YanlisSon]]
+* [[C: Teslimat Gecikmesi -> YanlisSon]]
+
+
+:: Adim5A {"position":"775,25","size":"100,100"}
+Temsilci: ''“Eksik Teslimat kaydınızı açtım. Yanlış bilgi verilmiş, bunun için ayrıca **Yanlış/Eksik Bilgilendirme** kaydı; parçanız görünmediği için de **Kayıp İnceleme** kaydı oluşturuyorum. Az sonra **SMS ile dosya numaralarınız** gelecek.”''
+* [[“SMS gelince teyit edeceğim ve süreci ben takip edeceğim.” -> Adim6A]]
+
+
+:: Adim6A {"position":"900,25","size":"100,100"}
+Müşteri: ''“SMS geldi. Şimdi ne olacak?”''
+Temsilci: ''“Transfer merkeziyle görüştüm; parçanız bugün çıkışa alınıyor. **16:00’da** arayıp teyit edeceğim. Kurye yaklaşınca da bilgi geçeceğim.”''
+
+* [[“Tamam, 16:00’ı bekliyorum.” -> Adim7A]]
+
+
+:: Adim7A {"position":"1025,25","size":"100,100"}
+<em>16:00 – Temsilci arar.</em>
+Temsilci: ''“Güncelleme: parça çıkış yaptı, kurye üzerinizde. Yaklaşınca aranmanız için not geçtim.”''
+
+* [[“Tamam, bekliyorum.” -> Adim8A]]
+
+
+:: Adim8A {"position":"1150,25","size":"100,100"}
+<em>17:30 – Kurye arar.</em> “10 dakika içindeyim.”
+<em>18:00 – Teslim tamamlanır.</em>
+
+* [[Temsilci müşteriyi arayıp teyit eder. -> Adim9A]]
+
+
+:: Adim9A {"position":"25,150","size":"100,100"}
+Müşteri: ''“Teşekkürler. Şimdi hangi bilgiye güveneceğimi anladım: yazılı teyit ve parça bazlı kayıtlar.”''
+* [[Kapat -> PozitifSon]]
+
+
+:: Baslangic {"position":"25,25","size":"100,100"}
+Müşteri (gergin): ''“3 parça sipariş verdim. İkisi geldi ama üçüncüsü yok. Şubenizi aradığımda ‘tamamı teslim edildi’ dediler. Ama elimde ürün yok! Hangisine inanayım?”''
+* [[A: “Üzgünüm, hemen beraber tekrar bakalım, güncel adresinizi öğrenebilir miyim ve her parça için ayrı barkod var mı? Tek tek kontrol edeyim.” -> Adim2A]]
+* [[B: “Sistemde ‘tamamı teslim’ yazıyorsa geliyordur, gün içinde ulaşır.” -> Adim2B]]
+* [[C: “Şube ilgileniyor bu konularla, şubeye gidip öğrenebilirsiniz.” -> Adim2C]]
+
+
+:: NegatifSon {"position":"275,150","size":"100,100"}
+''Final (Olumsuz): Sorumluluk şubeye/sisteme bırakıldı; parça bazlı inceleme yapılmadı. Müşteri güvenini kaybetti, şikâyet büyüdü.''
+
+[[Başa dön -> Baslangic]]
+
+
+:: PozitifSon {"position":"150,150","size":"100,100"}
+''Final (Olumlu): Doğru başlık seçildi (**Eksik Teslimat**). Ek olarak **Kayıp İnceleme** ve **Yanlış/Eksik Bilgilendirme** açıldı. SMS ile dosya numaraları paylaşıldı, kurye yönlendirildi, teslim sağlandı. Müşteri memnun ve güveni arttı.''
+
+[[Başa dön -> Baslangic]]
+
+
+:: YanlisSon {"position":"400,150","size":"100,100"}
+''Final (Olumsuz): Hatalı talep seçildi. Sorun çözülmedi; müşteri tekrar aramak zorunda kaldı.''
+
+[[Başa dön -> Baslangic]]
+
+
